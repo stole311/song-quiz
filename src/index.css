@@ -1,0 +1,31 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  font-size: clamp(16px, 1.2vw, 22px);
+  background: #14121f;
+  color: #f2f0fa;
+}
+body { margin: 0; }
+main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; text-align: center; }
+h1.question { font-size: 1.9rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; }
+a { color: #b9a6ff; }
+.muted { color: #a29fb8; }
+.card { background: #221f33; border-radius: 12px; padding: 0.5rem 1.25rem 1rem; margin: 1.25rem 0; }
+.row { display: flex; gap: 0.6rem; justify-content: center; align-items: center; margin: 1rem 0; }
+.wrap { flex-wrap: wrap; }
+.list { list-style: none; padding: 0; margin: 0; text-align: left; }
+.list li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.4rem 0; border-bottom: 1px solid #353149; }
+button, input { font: inherit; border-radius: 8px; padding: 0.55rem 1rem; border: 1px solid #4a4566; }
+input { background: #14121f; color: inherit; min-width: 0; }
+input[type='number'] { width: 6rem; }
+button { background: #353149; color: inherit; cursor: pointer; }
+button:disabled { opacity: 0.4; cursor: default; }
+button.primary, button.selected { background: #7c5cff; border-color: #7c5cff; font-weight: 600; }
+button.quiet { background: transparent; }
+button.link { background: none; border: none; color: #a29fb8; text-decoration: underline; }
+.hint { background: #221f33; border-radius: 12px; padding: 0.5rem 1rem; margin: 0.75rem 0; }
+.hint p { margin: 0.3rem 0; font-size: 1.2rem; }
+.hint.hidden { border: 1px dashed #4a4566; background: transparent; }
+.video { aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; margin-bottom: 0.5rem; }
+.video iframe { width: 100%; height: 100%; border: 0; }
