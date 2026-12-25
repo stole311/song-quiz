@@ -27,6 +27,11 @@ export default function App() {
     dispatch({ type: 'start', questionIds: ids })
   }
 
+  // Verwirft das laufende Spiel ohne Ergebnis; die Spieler bleiben erhalten.
+  const abort = () => {
+    if (window.confirm('Spiel abbrechen? Die Punkte gehen verloren.')) dispatch({ type: 'newGame' })
+  }
+
   return (
     <main>
       {state.phase === 'setup' && (
@@ -34,6 +39,9 @@ export default function App() {
       )}
       {state.phase === 'round' && question && <Round state={state} question={question} dispatch={dispatch} />}
       {state.phase === 'reveal' && question && <Reveal state={state} question={question} dispatch={dispatch} />}
+      {(state.phase === 'round' || state.phase === 'reveal') && (
+        <button className="link" onClick={abort}>Spiel abbrechen</button>
+      )}
       {state.phase === 'results' && <Results state={state} dispatch={dispatch} />}
     </main>
   )

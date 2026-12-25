@@ -46,6 +46,22 @@ it('spielt 5 Runden mit 3 Spielern und übersteht ein Neuladen', () => {
   screen.getByText('Anna')
 })
 
+it('bricht ein Spiel nach Rückfrage ab und behält die Spieler', () => {
+  localStorage.clear()
+  const confirm = vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true)
+  render(<App />)
+  fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Anna' } })
+  click('Hinzufügen')
+  click('Spiel starten')
+
+  click('Spiel abbrechen')
+  screen.getByText(/Frage 1 von/)
+  click('Spiel abbrechen')
+  screen.getByRole('button', { name: 'Spiel starten' })
+  screen.getByText('Anna')
+  confirm.mockRestore()
+})
+
 it('zeigt ohne Video einen Suchlink statt des Players', () => {
   const question = { id: 'x', artist: 'A & B', title: 'C', year: 2000, genre: 'Pop', lang: 'de', question: 'F', hint1: '1', hint2: '2', videoId: '' }
   const state = { ...initialState, phase: 'reveal' as const, questionIds: ['x'], rounds: [{ questionId: 'x', hintsShown: 0, winners: [] }] }
